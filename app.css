@@ -650,3 +650,18 @@ textarea.input { height: auto; padding: 9px 11px; resize: vertical; min-height: 
   .app { grid-template-columns: 1fr; }
   .card { box-shadow: none; break-inside: avoid; }
 }
+
+
+/* --- corrections d affichage : barres de progression, boutons de menu, actions --- */
+.bar-track { display: block; }
+.bar-fill { display: block; min-width: 3px; }
+.sidebar .sidebar-close { display: none; }
+.topbar .menu-btn { display: none; }
+.toolbar [data-add] { display: none; }
+@media (max-width: 900px) {
+     .sidebar .sidebar-close { display: inline-grid; }
+     .topbar .menu-btn { display: inline-grid; }
+}
+@media (max-width: 720px) {
+     .page-sub { display: none; }
+}
