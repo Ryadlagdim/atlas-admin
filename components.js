@@ -535,3 +535,20 @@ function employeeCell(employee) {
   return '<div class="cell-main">' + avatarHTML(employee.firstName, employee.lastName, employee.id) +
     "<span><strong>" + esc(fullName(employee)) + "</strong><small>" + esc(employee.position) + "</small></span></div>";
 }
+
+/* --- libelles des cles internes : jamais de valeur technique a l ecran --- */
+const KEY_LABELS = {
+     contrat: "Contrat",
+     stock: "Stock",
+     conge: "Congé",
+     demande: "Demande",
+     facture: "Facture",
+     document: "Document",
+     inscrit: "Inscrit",
+     termine: "Terminé",
+     absent: "Absent"
+};
+
+function keyLabel(key, fallback) {
+     return KEY_LABELS[key] || fallback || key;
+}
