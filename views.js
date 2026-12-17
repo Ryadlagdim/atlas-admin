@@ -842,7 +842,7 @@ function viewTraining(container, id) {
   const enrolled = Store.data.enrollments.filter(function (i) { return i.trainingId === id; });
   const rows = enrolled.map(function (enrollment) {
     const employee = Store.employee(enrollment.employeeId);
-    return '<tr><td data-label="Employé">' + (employee ? esc(fullName(employee)) : "—") + '</td><td data-label="Département">' + esc(employee ? employee.department : "—") + '</td><td data-label="Statut">' + esc(enrollment.status) + '</td><td data-label="Résultat">' + (enrollment.result !== null ? enrollment.result + " / 100" : "—") + "</td></tr>";
+    return '<tr><td data-label="Employé">' + (employee ? esc(fullName(employee)) : "—") + '</td><td data-label="Département">' + esc(employee ? employee.department : "—") + '</td><td data-label="Statut">' + esc(keyLabel(enrollment.status) || enrollment.status) + '</td><td data-label="Résultat">' + (enrollment.result !== null ? enrollment.result + " / 100" : "—") + "</td></tr>";
   }).join("");
 
   simpleDetail(container, {
