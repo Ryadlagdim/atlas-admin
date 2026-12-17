@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Admin — Gestion administrative</title>
+<meta name="description" content="Application de démonstration de gestion administrative : RH, annuaire, stock, inventaire, codes QR, rôles et journal d'activité.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 22l7-13 7 13' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 18.5h7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============================ LOGIN ============================ -->
+<div class="login" id="login-screen" hidden>
+  <div class="login-brand">
+    <div class="login-brand-inner">
+      <div class="brand brand-lg">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Atlas<span>Admin</span></span>
+      </div>
+      <h1>La gestion administrative,<br>au même endroit.</h1>
+      <p class="login-lead">Ressources humaines, annuaire, stock, inventaire et traçabilité des actions. Une seule application, pensée pour le bureau comme pour le téléphone.</p>
+      <ul class="login-points">
+        <li><span class="dot"></span>Employés, contrats et congés</li>
+        <li><span class="dot"></span>Stock, mouvements et codes QR</li>
+        <li><span class="dot"></span>Rôles, permissions et journal d'activité</li>
+      </ul>
+    </div>
+    <p class="login-foot">Projet de démonstration · Ryad Lagdim Soussi</p>
+  </div>
+
+  <div class="login-form-wrap">
+    <form class="login-form" id="login-form" autocomplete="on" novalidate>
+      <h2>Connexion</h2>
+      <p class="muted">Choisissez un compte de démonstration ci-dessous.</p>
+
+      <div class="field">
+        <label class="label" for="login-email">Adresse e-mail</label>
+        <input class="input" id="login-email" name="email" type="email" autocomplete="username" placeholder="prenom.nom@atlasdemo.ma" required>
+      </div>
+
+      <div class="field">
+        <label class="label" for="login-password">Mot de passe</label>
+        <div class="input-with-btn">
+          <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          <button class="btn btn-ghost btn-sm" type="button" id="toggle-password" aria-label="Afficher le mot de passe">Afficher</button>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="remember-me" checked>
+        <span>Rester connecté sur cet appareil</span>
+      </label>
+
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+
+      <button class="btn btn-primary btn-block" type="submit" id="login-submit">Se connecter</button>
+
+      <div class="demo-accounts">
+        <p class="demo-title">Comptes de démonstration</p>
+        <div class="demo-list" id="demo-list"></div>
+      </div>
+
+      <p class="notice notice-warn">
+        <strong>Démonstration, pas une vraie authentification.</strong>
+        Cette application est entièrement statique (HTML, CSS, JavaScript) et tourne dans le navigateur : les données et les mots de passe restent dans le stockage local de votre navigateur. Un écran de connexion et des rôles sont présents pour illustrer le principe, ils ne protègent rien côté serveur puisqu'il n'y a pas de serveur.
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- ============================ APP ============================ -->
+<div class="app" id="app" hidden>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text">Atlas<span>Admin</span></span>
+      </div>
+      <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Fermer le menu">✕</button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip" id="user-chip">
+        <span class="avatar" id="user-avatar">—</span>
+        <span class="user-meta">
+          <strong id="user-name">—</strong>
+          <small id="user-role">—</small>
+        </span>
+        <button class="icon-btn" id="logout-btn" title="Se déconnecter" aria-label="Se déconnecter">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <div class="topbar-title">
+        <h1 id="page-title">Tableau de bord</h1>
+        <p id="page-sub" class="page-sub"></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search" id="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="global-search" type="search" placeholder="Rechercher un employé, un article…" autocomplete="off" aria-label="Recherche globale" aria-expanded="false" aria-controls="search-results">
+          <kbd class="kbd">/</kbd>
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
+        <span class="badge-demo" title="Données de démonstration stockées dans ce navigateur">Démo</span>
+        <button class="icon-btn bell" id="bell-btn" aria-label="Alertes" title="Alertes">
+          <span aria-hidden="true">🔔</span>
+          <span class="bell-count" id="bell-count" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="drawer-root" id="drawer-root"></div>
+<div class="modal-root" id="modal-root"></div>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script src="vendor-qrcode.js" defer></script>
+<script src="seed.js" defer></script>
+<script src="seed-ops.js" defer></script>
+<script src="store.js" defer></script>
+<script src="components.js" defer></script>
+<script src="modules.js" defer></script>
+<script src="views.js" defer></script>
+<script src="pages.js" defer></script>
+<script src="pages2.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
