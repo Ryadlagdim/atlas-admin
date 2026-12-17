@@ -124,7 +124,7 @@ PAGES.alerts = function (container) {
         body: '<ul class="list-plain">' + items.map(function (alert) {
           return '<li class="list-row"><span class="kpi-icon ' + group.tone + '">' + icon(alert.kind === "stock" ? "box" : alert.kind === "facture" ? "receipt" : alert.kind === "contrat" ? "file" : alert.kind === "document" ? "folder" : "check-square") + "</span>" +
             '<div class="grow"><strong><a href="' + alert.route + '">' + esc(alert.title) + "</a></strong><small>" + esc(alert.detail) + "</small></div>" +
-            '<span class="tag tag-gray plain">' + esc(alert.kind) + "</span></li>";
+            '<span class="tag tag-gray plain">' + esc(keyLabel(alert.kind) || alert.kind) + "</span></li>";
         }).join("") + "</ul>"
       });
     }).join("") + "</div>" : card({ body: emptyBlock("Aucune alerte", "Tout est à jour.") }));
